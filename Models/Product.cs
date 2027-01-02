@@ -7,7 +7,9 @@ namespace ShelfDeck.Models
         [Key]
         public int ProductId { get; set; }
         public int CategoryId { get; set; }
+        public Category? Category { get; set; } // Navigation property to the Category class
         public int SupplierId { get; set; }
+        public Supplier? Supplier { get; set; } // Navigation property to the Supplier class
         [Required]
         [StringLength(100, ErrorMessage = "Product name cannot exceed 100 characters.")]
         public string ProductName { get; set; } = string.Empty;
@@ -17,6 +19,8 @@ namespace ShelfDeck.Models
         public int Quantity { get; set; }
         public int ReorderLevel { get; set; }
         public DateTime? LastRestocked { get; set; }
+
+        public ICollection<SaleItem> SaleItems { get; set; } = [];// Navigation property to the SaleItem class
 
     }
 }

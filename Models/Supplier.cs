@@ -12,5 +12,7 @@ namespace ShelfDeck.Models
         public string Email { get; set; } = string.Empty;
         [Phone(ErrorMessage = "Invalid phone number.")]
         public string Phone { get; set; } = string.Empty;
+
+        public ICollection<Product> Products { get; set; } = [];// Navigation property to the Product class
     }
 }

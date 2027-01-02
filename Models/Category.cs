@@ -11,5 +11,7 @@ namespace ShelfDeck.Models
         public string CategoryName { get; set; } = string.Empty;
         [StringLength(100, ErrorMessage = "Description cannot exceed 100 characters.")]
         public string Description { get; set; } = string.Empty;
+
+        public ICollection<Product>? Products { get; set; } = [];// Navigation property to the Product class
     }
 }

@@ -7,8 +7,11 @@ namespace ShelfDeck.Models
         [Key]
         public int SaleId { get; set; }
         public int UserId { get; set; }
-        public DateTime? SaleDate { get; set; }
+        [Required]
+        public DateTime SaleDate { get; set; } = DateTime.Now;
         [Range(0.01, double.MaxValue, ErrorMessage = "Total amount must be greater than zero.")]
         public decimal TotalAmount { get; set; }
+
+        public ICollection<SaleItem> SaleItems { get; set; } = [];// Navigation property to the SaleItem class
     }
 }
